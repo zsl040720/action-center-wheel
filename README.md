@@ -4,7 +4,7 @@
 
 A mouse wheel utility for Action Center on Windows 10 22H2 (build 19045).
 
-[下载 v1.0.0 / Download v1.0.0](dist/ActionCenterWheel-v1.0.0-win10.zip) · [使用说明 / User guide](使用说明.md)
+[下载 v1.0.0 ZIP / Download v1.0.0 ZIP](https://github.com/zsl040720/action-center-wheel/releases/download/v1.0.0/ActionCenterWheel-v1.0.0-win10.zip) · [使用说明 / User guide](使用说明.md)
 
 解压 ZIP。便携运行：双击 `ActionCenterWheel.exe`，在管理界面点 **启动**。安装：运行 `ActionCenterWheel-Setup.msi`，从开始菜单打开 **Action Center Wheel** 管理后台，默认在下次登录时自动启动。两种方式都无需管理员权限，后台没有托盘图标。
 
