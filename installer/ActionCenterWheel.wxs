@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="{B66D40F9-8E15-4861-A1DC-3F831C40AA73}" Name="Action Center Wheel"
+           Language="1033" Version="1.0.0" Manufacturer="zsl040720"
+           UpgradeCode="{7DC3A68B-7CB4-4F46-8577-DC435E17B4AE}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
+    <MediaTemplate EmbedCab="yes" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Action Center Wheel is already installed." />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="ActionCenterWheel">
+          <Component Id="Program" Guid="{BF6A4B1F-BC3D-4D39-B839-A0B143BD4E8D}">
+            <File Id="AppExe" Source="$(var.AppExe)" Name="ActionCenterWheel.exe" />
+            <RegistryValue Root="HKCU" Key="Software\ActionCenterWheel" Name="InstallPath"
+                           Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+            <RemoveRegistryKey Root="HKCU" Key="Software\ActionCenterWheel" Action="removeOnUninstall" />
+            <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                           Name="ActionCenterWheel" Value="&quot;[#AppExe]&quot; --autostart" Type="string" />
+            <RemoveFolder Id="RemoveInstallDirectory" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AcwProgramGroup" Name="Action Center Wheel">
+          <Component Id="StartMenuEntries" Guid="{20C9FBF3-B027-4805-95BB-565D3B554C16}">
+            <RegistryValue Root="HKCU" Key="Software\ActionCenterWheel" Name="StartMenu" Type="integer"
+                           Value="1" KeyPath="yes" />
+            <Shortcut Id="Manage" Name="Manage Action Center Wheel" Target="[INSTALLFOLDER]ActionCenterWheel.exe"
+                      Arguments="--manage" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+            <Shortcut Id="Uninstall" Name="Uninstall Action Center Wheel" Target="[SystemFolder]msiexec.exe"
+                      Arguments="/x [ProductCode]" Advertise="no" />
+            <RemoveFolder Id="RemoveStartMenu" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Complete" Title="Action Center Wheel" Level="1">
+      <ComponentRef Id="Program" />
+      <ComponentRef Id="StartMenuEntries" />
+    </Feature>
+    <CustomAction Id="StopAgent" FileKey="AppExe" ExeCommand="--stop-background"
+                  Execute="immediate" Return="check" />
+    <InstallExecuteSequence>
+      <Custom Action="StopAgent" Before="InstallValidate">Installed</Custom>
+    </InstallExecuteSequence>
+  </Product>
+</Wix>

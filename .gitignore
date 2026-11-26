@@ -1,0 +1,25 @@
+# Local builds and editor files
+[Bb]in/
+[Bb]in-*/
+[Oo]bj/
+/build/
+.vs/
+.idea/
+.vscode/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*~
+Thumbs.db
+Desktop.ini
+
+# Keep the distributed archive
+/dist/*
+!/dist/ActionCenterWheel-v1.0.0-win10.zip
