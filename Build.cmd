@@ -9,7 +9,7 @@ if not exist "%ACW_OUT%\" mkdir "%ACW_OUT%" || exit /b 1
   "/out:%ACW_OUT%\ActionCenterWheel.exe" "/win32manifest:%~dp0ActionCenterWheel.manifest" ^
   "/reference:%ACW_FRAMEWORK%\System.Windows.Forms.dll" "/reference:%ACW_FRAMEWORK%\System.Drawing.dll" ^
   "/reference:%ACW_FRAMEWORK%\WPF\WindowsBase.dll" "/reference:%ACW_FRAMEWORK%\WPF\UIAutomationClient.dll" ^
-  "/reference:%ACW_FRAMEWORK%\WPF\UIAutomationTypes.dll" "/reference:%ACW_FRAMEWORK%\System.Web.Extensions.dll" ^
+  "/reference:%ACW_FRAMEWORK%\WPF\UIAutomationTypes.dll" "/reference:%ACW_FRAMEWORK%\System.Web.Extensions.dll" "/reference:%ACW_FRAMEWORK%\Accessibility.dll" ^
   "%~dp0Program.cs" "%~dp0ShellWorker.cs" "%~dp0GesturePolicy.cs" "%~dp0TaskbarWheel.cs" ^
   "%~dp0PanelBlankArea.cs" "%~dp0BorrowedBlank.cs" "%~dp0ColdLayoutProbe.cs" "%~dp0ColdLayoutGeometry.cs" ^
   "%~dp0ServiceControl.cs" "%~dp0ManagerForm.cs"
