@@ -9,8 +9,8 @@ $ErrorActionPreference = 'Stop'
 $tools = (Resolve-Path -LiteralPath $WixDirectory).Path
 $exe = Get-Item -LiteralPath $ExePath
 $msi = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
-if ($exe.VersionInfo.FileVersion -ne '1.0.0.0' -or $exe.VersionInfo.ProductName -ne 'ActionCenterWheel') {
-    throw 'Build ActionCenterWheel.exe version 1.0.0.0 before building the installer.'
+if ($exe.VersionInfo.FileVersion -ne '1.0.1.0' -or $exe.VersionInfo.ProductName -ne 'ActionCenterWheel') {
+    throw 'Build ActionCenterWheel.exe version 1.0.1.0 before building the installer.'
 }
 if ([System.IO.Path]::GetExtension($msi) -ne '.msi') {
     throw 'OutputPath must end in .msi.'

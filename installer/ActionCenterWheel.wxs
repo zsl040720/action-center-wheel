@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="{B66D40F9-8E15-4861-A1DC-3F831C40AA73}" Name="Action Center Wheel"
-           Language="1033" Version="1.0.0" Manufacturer="zsl040720"
+  <Product Id="{4E0B6C2A-9F3D-4B57-A8E1-6D2C5F7B1A93}" Name="Action Center Wheel"
+           Language="1033" Version="1.0.1" Manufacturer="zsl040720"
            UpgradeCode="{7DC3A68B-7CB4-4F46-8577-DC435E17B4AE}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
     <MediaTemplate EmbedCab="yes" />

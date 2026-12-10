@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Action Center Wheel")]
 [assembly: AssemblyDescription("Windows 10 通知中心的快捷操作与亮度滚轮手势")]
 [assembly: AssemblyProduct("ActionCenterWheel")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace ActionCenterWheel
 {
